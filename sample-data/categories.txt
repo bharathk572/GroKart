@@ -1,4 +1,6 @@
 Fruits
 Vegetables
 Dairy
-Stationaries
+Grains
+Bakery
+Beverages

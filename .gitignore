@@ -20,3 +20,11 @@ out/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local store data (the starter catalog lives in sample-data/)
+users.txt
+orders.txt
+orders_*.txt
+price_history.txt
+/products.txt
+/categories.txt

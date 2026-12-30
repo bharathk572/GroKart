@@ -1,165 +1,69 @@
-# 🛒 Grocery Store Management System
+# Grocery Store Management System
 
-A Java Swing-based desktop application that helps manage grocery store operations through separate Administrator and Customer modules. The system supports inventory management, billing, coupon discounts, shopping cart functionality, and file-based data persistence.
+[![Java build](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml)
 
----
+A Java Swing desktop app for managing a grocery store and shopping from the same inventory. Customers can filter products, apply a coupon and review past orders. Each checkout updates the stock visible to the administrator.
 
-# Features
+The app runs offline with a JDK and local text files. Prices are in Indian rupees (₹).
 
-## Administrator Module
+![Customer catalog with search, category and maximum price filters, stock levels and checkout controls](docs/images/customer.png)
 
-- Add Products
-- Update Products
-- Delete Products
-- Manage Categories
-- Manage Customers
-- View Sales Reports
+<details>
+<summary>View the administrator panel after a two-apple purchase</summary>
 
-## Customer Module
+![Administrator inventory with 22 apples remaining and controls for products, categories, users and sales reports](docs/images/inventory.png)
 
-- User Registration & Login
-- Browse Products
-- Search Products
-- Add Items to Cart
-- Apply Coupon Discounts
-- Generate Bills
-- Place Orders
+Administrators can edit the catalog, manage categories, promote or delete users and view sales by category. Price changes are logged locally. Low-stock warnings cover products with one to four units left.
 
----
+</details>
 
+## Run locally
 
-# Key Features
+Use **JDK 17 or 21** on a computer with a graphical desktop. No external libraries or database setup are required.
 
-- Role-Based Authentication
-- Inventory Management
-- Product Search
-- Shopping Cart
-- Coupon Discount System
-- Billing System
-- Order Management
-- File-Based Data Storage
-- Sales Report Generation
-- Java Swing GUI
-
----
-
-# Technologies Used
-
-- Java
-- Java Swing
-- Java Collections Framework
-- Object-Oriented Programming
-- File Handling
-
----
-
-# Architecture Overview
-
-```
-                User
-                  │
-                  ▼
-          Java Swing Interface
-                  │
-        ┌─────────┴─────────┐
-        │                   │
-        ▼                   ▼
-  Admin Module       Customer Module
-        │                   │
-        └─────────┬─────────┘
-                  ▼
-          Business Logic Layer
-                  │
-                  ▼
-           File Storage (.txt)
+```sh
+git clone https://github.com/bharathk572/Grocery-Store-Management-System.git
+cd Grocery-Store-Management-System
+javac -encoding UTF-8 --release 17 -d out billing/*.java product/*.java storage/*.java ui/*.java user/*.java
 ```
 
----
+**First run only** — copy the [sample catalog](sample-data/) into the project root for 16 products across six categories. Skip this step if you already have store data, since copying replaces the current inventory.
 
-# Project Structure
+| Shell | Command |
+| --- | --- |
+| Windows PowerShell | `Copy-Item sample-data/*.txt .` |
+| macOS or Linux | `cp sample-data/*.txt .` |
 
-```
-Grocery_Store_Management_System
-│
-├── billing/
-├── product/
-├── storage/
-├── ui/
-├── user/
-│
-├── categories.txt
-├── products.txt
-├── users.txt
-├── orders.txt
-├── README.md
-└── .gitignore
+Launch from the project root each time so the app finds the same files.
+
+```sh
+java -cp out ui.MainFrame
 ```
 
----
+## Try a checkout
 
-# Installation
+> Use fictional accounts and a throwaway password. This educational demo stores passwords in plain text and allows users to select their own role. Checkout simulates payment.
 
-## Prerequisites
+1. Select **Register**, choose **CUSTOMER**, then log in.
+2. Select **Apple**, click **Add to Cart** and enter **2**.
+3. Open **View/Checkout Cart** and enter `SAVE10`. Two apples at ₹50 each come to **₹90** after the 10% discount.
+4. Confirm the purchase and open **View Orders** to see the saved total.
+5. Log out and sign in with the built-in demo account (`admin` / `admin123`). Apple stock should have fallen from **24 to 22**.
 
-- Java JDK 17 (or your project's required version)
-- IntelliJ IDEA / Eclipse / VS Code
+The other coupon codes are `BULK5` (5%) and `FESTIVE20` (20%). Checkout accepts one code per order.
 
-## Clone Repository
+## How it works
 
-```bash
-git clone https://github.com/bharathk572/Grocery_Store_Management_System.git
-```
+| Package | Responsibility |
+| --- | --- |
+| [`ui`](ui/MainFrame.java) | Swing screens, catalog filters, checkout and stock alerts |
+| [`user`](user/) | Registration, login and the administrator and customer roles |
+| [`product`](product/) | Product details, categories, stock and price changes |
+| [`billing`](billing/) | Basket quantities, discount policies and order records |
+| [`storage`](storage/FileStorage.java) | Catalog files, order history, price logs and category reports |
 
-## Open Project
+The app reads and writes files in its working directory. Git ignores the working catalog (`products.txt`, `categories.txt`), accounts (`users.txt`), order logs (`orders.txt`, `orders_<username>.txt`) and price changes (`price_history.txt`). The starter files in `sample-data/` stay unchanged when the app runs from the project root.
 
-Open the project in your preferred Java IDE.
+**Known limits** — repeated additions to the cart can exceed available stock. Category reports use current catalog prices and omit coupon discounts. For the amount paid, check the saved order total.
 
-## Compile
-
-Compile all Java source files.
-
-## Run
-
-Execute
-
-```text
-ui/MainFrame.java
-```
-
----
-
-# Data Storage
-
-The application stores data using text files.
-
-- users.txt
-- products.txt
-- categories.txt
-- orders.txt
-
----
-
-# Future Improvements
-
-- Database Integration (MySQL)
-- Barcode Scanner Support
-- Invoice PDF Generation
-- Online Payment Gateway
-- Sales Analytics Dashboard
-- Low Stock Notifications
-
----
-
-# Author
-
-**Bharath K**
-
-GitHub:
-https://github.com/bharathk572
-
-
----
-
-# License
-
-This project is developed for educational purposes.
+Built by [Bharath K](https://github.com/bharathk572).
