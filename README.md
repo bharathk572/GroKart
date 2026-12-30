@@ -1,8 +1,8 @@
-# TillMint
+# GroKart
 
 [![Java build](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml)
 
-TillMint is a Java desktop app for grocery inventory and checkout. Customers build a basket, apply coupons and review itemized receipts. Administrators manage stock, review price changes and track sales after discounts.
+GroKart is a Java desktop app for grocery inventory and checkout. Customers build a basket, apply coupons and review itemized receipts. Administrators manage stock, review price changes and track sales after discounts.
 
 **Java 17 · Swing / FlatLaf · MySQL 8 · JDBC · Maven · JUnit 5**
 
@@ -75,7 +75,7 @@ export GROCERY_DB_NAME=grocery_store GROCERY_DB_USER=grocery_app GROCERY_DB_PORT
 read -rsp 'Database password: ' GROCERY_DB_PASSWORD
 export GROCERY_DB_PASSWORD
 mvn -B package
-java -jar target/tillmint.jar
+java -jar target/grokart.jar
 ```
 
 Keep `target/lib/` beside the JAR. The app creates its tables and seeds 16 products across six categories on first use. Legacy text files are ignored. Accounts and historical sales from the original version are not imported.

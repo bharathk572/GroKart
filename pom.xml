@@ -2,9 +2,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.bharathk572</groupId>
-  <artifactId>tillmint</artifactId>
+  <artifactId>grokart</artifactId>
   <version>2.0.0</version>
-  <name>TillMint</name>
+  <name>GroKart</name>
   <description>Grocery inventory, checkout and sales reporting with Swing and MySQL.</description>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
@@ -34,7 +34,7 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>tillmint</finalName>
+    <finalName>grokart</finalName>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>

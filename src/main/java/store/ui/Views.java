@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.function.IntConsumer;
 
 final class Views {
-    static final String APP_NAME = "TillMint";
+    static final String APP_NAME = "GroKart";
     static final Color NAVY = new Color(0x142D3C), GREEN = new Color(0x08735C),
             INK = new Color(0x182F40), SUB = new Color(0x566B79), BG = new Color(0xF3F6F7),
             RULE = new Color(0xDCE4E8), MINT = new Color(0xB9F4CE), PAPER = Color.WHITE;

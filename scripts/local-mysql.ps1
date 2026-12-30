@@ -33,7 +33,7 @@ if ($Stop) {
 
 if (!$ServerOnly) {
     $project = Split-Path -Parent $PSScriptRoot
-    $jar = Join-Path $project 'target\tillmint.jar'
+    $jar = Join-Path $project 'target\grokart.jar'
     $build = !(Test-Path $jar) -or !(Test-Path "$project\target\lib\*.jar")
     if (!$build) {
         $packaged = (Get-Item $jar).LastWriteTimeUtc
@@ -41,7 +41,7 @@ if (!$ServerOnly) {
         $build = @($inputs | Where-Object { $_.LastWriteTimeUtc -gt $packaged }).Count -gt 0
     }
     if ($build) {
-        Write-Host 'Building TillMint and loading dependencies...'
+        Write-Host 'Building GroKart and loading dependencies...'
         & mvn.cmd -B -ntp -f "$project\pom.xml" package
         if ($LASTEXITCODE) { throw 'Maven build failed.' }
     }
