@@ -1,6 +1,6 @@
 # GroKart
 
-[![Java build](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bharathk572/Grocery-Store-Management-System/actions/workflows/build.yml)
+[![Java build](https://github.com/bharathk572/GroKart/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bharathk572/GroKart/actions/workflows/build.yml)
 
 GroKart is a Java desktop app for grocery inventory and checkout. Customers build a basket, apply coupons and review itemized receipts. Administrators manage stock, review price changes and track sales after discounts.
 
@@ -39,8 +39,8 @@ GroKart is a Java desktop app for grocery inventory and checkout. Customers buil
 Install a **JDK 17 or 21**, **Maven 3.9+** and **MySQL Server 8.0.16+ or 8.4**. Use a graphical desktop. Maven downloads the Java libraries on the first build.
 
 ```sh
-git clone https://github.com/bharathk572/Grocery-Store-Management-System.git
-cd Grocery-Store-Management-System
+git clone https://github.com/bharathk572/GroKart.git
+cd GroKart
 ```
 
 ### Windows quick start
