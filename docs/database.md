@@ -1,4 +1,4 @@
-# Database design
+# TillMint database design
 
 MySQL InnoDB is the source of truth for inventory, accounts and sales. The application opens a JDBC connection per operation and runs database work on a Swing background worker. The [schema](../src/main/resources/schema.sql) uses numeric primary keys, foreign keys, unique names and checks on prices, stock and totals.
 

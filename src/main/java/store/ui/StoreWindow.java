@@ -22,7 +22,8 @@ public final class StoreWindow extends JFrame {
     private final JLabel status = label("Ready", 12, SUB, false);
 
     public StoreWindow(Database db) {
-        super("Grocery Store");
+        super(APP_NAME);
+        setIconImages(java.util.List.of(icon(16), icon(32), icon(48), icon(64), icon(128)));
         theme();
         this.db = db;
         // Keep the current form stable while a background request is in flight.
@@ -76,7 +77,7 @@ public final class StoreWindow extends JFrame {
         }.execute();
     }
 
-    void error(String text) { JOptionPane.showMessageDialog(this, text, "Grocery Store", JOptionPane.WARNING_MESSAGE); }
+    void error(String text) { JOptionPane.showMessageDialog(this, text, APP_NAME, JOptionPane.WARNING_MESSAGE); }
     boolean confirm(String title, Object message) {
         return JOptionPane.showConfirmDialog(this, message, title, JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION;

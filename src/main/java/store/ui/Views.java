@@ -5,12 +5,14 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.function.IntConsumer;
 
 final class Views {
+    static final String APP_NAME = "TillMint";
     static final Color NAVY = new Color(0x142D3C), GREEN = new Color(0x08735C),
             INK = new Color(0x182F40), SUB = new Color(0x566B79), BG = new Color(0xF3F6F7),
             RULE = new Color(0xDCE4E8), MINT = new Color(0xB9F4CE), PAPER = Color.WHITE;
@@ -112,25 +114,27 @@ final class Views {
     }
 
     static JLabel brand() {
-        JLabel l = label("Grocery Store", 18, PAPER, true);
+        JLabel l = label(APP_NAME, 23, PAPER, true);
         l.setIconTextGap(10);
-        l.setIcon(new Icon() {
-            public int getIconWidth() { return 30; }
-            public int getIconHeight() { return 34; }
-            public void paintIcon(Component c, Graphics g, int x, int y) {
-                Graphics2D a = (Graphics2D) g.create();
-                a.translate(x, y);
-                a.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                a.setColor(MINT);
-                a.setStroke(new BasicStroke(2.4f));
-                a.drawRoundRect(9, 3, 12, 15, 12, 12);
-                a.fillRoundRect(2, 10, 26, 21, 6, 6);
-                a.setColor(NAVY);
-                a.drawPolyline(new int[]{9,13,21}, new int[]{20,24,16}, 3);
-                a.dispose();
-            }
-        });
+        l.setIcon(new ImageIcon(new java.awt.image.BaseMultiResolutionImage(icon(36), icon(72), icon(108))));
         return l;
+    }
+
+    static BufferedImage icon(int size) {
+        BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = image.createGraphics();
+        g.scale(size / 36.0, size / 36.0);
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setColor(NAVY);
+        g.fillRoundRect(0, 0, 36, 36, 10, 10);
+        g.setColor(MINT);
+        g.setStroke(new BasicStroke(2.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.drawRoundRect(12, 5, 12, 16, 12, 12);
+        g.fillRoundRect(5, 12, 26, 20, 7, 7);
+        g.setColor(NAVY);
+        g.drawPolyline(new int[]{12,16,24}, new int[]{22,26,18}, 3);
+        g.dispose();
+        return image;
     }
 
     static JPanel metric(String name, String value) {

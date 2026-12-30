@@ -5,7 +5,8 @@ if /i "%~1"=="stop" (
     powershell.exe -NoProfile -File scripts\local-mysql.ps1 -Stop
     exit /b
 )
-echo Starting Grocery Store...
+title TillMint
+echo Starting TillMint...
 powershell.exe -NoProfile -File scripts\local-mysql.ps1
 if errorlevel 1 goto failed
 exit /b 0
