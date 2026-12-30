@@ -5,8 +5,7 @@ if /i "%~1"=="stop" (
     powershell.exe -NoProfile -File scripts\local-mysql.ps1 -Stop
     exit /b
 )
-call mvn -q package
-if errorlevel 1 goto failed
+echo Starting Grocery Store...
 powershell.exe -NoProfile -File scripts\local-mysql.ps1
 if errorlevel 1 goto failed
 exit /b 0

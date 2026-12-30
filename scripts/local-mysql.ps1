@@ -31,6 +31,22 @@ if ($Stop) {
     exit $LASTEXITCODE
 }
 
+if (!$ServerOnly) {
+    $project = Split-Path -Parent $PSScriptRoot
+    $jar = Join-Path $project 'target\grocery-store.jar'
+    $build = !(Test-Path $jar) -or !(Test-Path "$project\target\lib\*.jar")
+    if (!$build) {
+        $packaged = (Get-Item $jar).LastWriteTimeUtc
+        $inputs = @(Get-Item "$project\pom.xml") + @(Get-ChildItem "$project\src" -Recurse -File)
+        $build = @($inputs | Where-Object { $_.LastWriteTimeUtc -gt $packaged }).Count -gt 0
+    }
+    if ($build) {
+        Write-Host 'Building the store and loading dependencies...'
+        & mvn.cmd -B -ntp -f "$project\pom.xml" package
+        if ($LASTEXITCODE) { throw 'Maven build failed.' }
+    }
+}
+
 if (!(Test-Path $homeDir)) {
     New-Item -ItemType Directory -Path $homeDir -Force | Out-Null
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
@@ -85,6 +101,6 @@ if (!$ServerOnly) {
     $env:GROCERY_DB_NAME = 'grocery_store'
     $env:GROCERY_DB_USER = 'grocery_app'
     $env:GROCERY_DB_PASSWORD = (Get-Content $credentials | Where-Object { $_ -like 'password=*' }).Substring(9)
-    & java -jar "$PSScriptRoot\..\target\grocery-store.jar"
+    & java -jar $jar
     exit $LASTEXITCODE
 }

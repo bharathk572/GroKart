@@ -51,7 +51,7 @@ Double-click **`run.cmd`** or run it from PowerShell.
 .\run.cmd
 ```
 
-The launcher builds the project and uses the installed MySQL binaries to start a separate instance on `127.0.0.1:33316`. It creates a database and a dedicated application user. The existing Windows MySQL service keeps its own port, users and databases.
+The launcher builds the project on first use and reuses the JAR until the sources or Maven configuration change. It uses the installed MySQL binaries to start a separate instance on `127.0.0.1:33316` with its own database and application user. The existing Windows MySQL service keeps its own port, users and databases.
 
 - Set `MYSQL_BIN` to your MySQL Server `bin` folder if it is outside the standard installation directory.
 - Data and generated connection credentials live in `%LOCALAPPDATA%\GroceryStore\mysql-v1` under your Windows account. Keep this folder private.
