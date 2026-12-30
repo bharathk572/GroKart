@@ -9,9 +9,22 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        ports:
+          - 3306
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+          MYSQL_DATABASE: grocery_test
+          MYSQL_USER: grocery_ci
+          MYSQL_PASSWORD: ephemeral-${{ github.run_id }}-${{ matrix.java }}
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=20
     strategy:
       matrix:
         java: [17, 21]
@@ -23,5 +36,11 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-      - name: Compile Java sources
-        run: javac -encoding UTF-8 --release 17 -d out billing/*.java product/*.java storage/*.java ui/*.java user/*.java
+          cache: maven
+      - name: Verify checkout, persistence and permissions
+        env:
+          GROCERY_TEST_NAME: grocery_test
+          GROCERY_TEST_USER: grocery_ci
+          GROCERY_TEST_PASSWORD: ephemeral-${{ github.run_id }}-${{ matrix.java }}
+          GROCERY_TEST_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: mvn -B -ntp clean verify

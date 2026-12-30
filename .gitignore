@@ -5,6 +5,13 @@
 .idea/
 *.iml
 out/
+target/
+.env
+.env.*
+*.ini
+*.pem
+*.properties.local
+hs_err_pid*
 
 # VS Code
 .vscode/

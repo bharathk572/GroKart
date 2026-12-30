@@ -1,6 +1,0 @@
-Fruits
-Vegetables
-Dairy
-Grains
-Bakery
-Beverages
